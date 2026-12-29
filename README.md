@@ -1,288 +1,62 @@
-# 🤖 AI Doubt Solver — Intelligent Learning Assistance Platform
+# AI Doubt Solver
 
-AI Doubt Solver is an AI-powered academic assistant designed to help students resolve doubts instantly using advanced artificial intelligence. The platform supports text, image, and voice-based questions across multiple academic domains including school education, higher education, and competitive exams.
+A study helper app where students can ask a doubt and get a step-by-step answer from AI.
+You can type the question or upload a photo of it. I made it with Python, Streamlit and
+the Claude API.
 
-This project demonstrates the integration of modern AI technologies with a scalable full-stack architecture to create a personalized learning experience.
+## Features
 
----
+- Ask a doubt by typing or by uploading a photo of the question
+- Choose subject and level (school, college, competitive exam)
+- AI explains the answer step by step in simple words
+- All doubts are saved, with search, subject filter and bookmarks
+- Practice quiz: enter a topic and get 5 MCQs, then check your score
+- Dashboard with total doubts and doubts by subject
 
-# 🚀 Features
+## Tech used
 
-## 🎓 Academic Support
+- Python
+- Streamlit (UI)
+- Claude API (`anthropic` package)
+- SQLite (to save doubts)
+- Pandas (dashboard)
 
-* School Education (Mathematics, Science, Social Studies, Languages)
-* Higher Education (Engineering, Commerce, Medical, Arts)
-* Competitive Exams (Entrance, Government, Certification)
-
-## 🧠 AI Capabilities
-
-* Natural language understanding for academic questions
-* Step-by-step solution generation
-* Concept-based explanations
-* Adaptive difficulty based on student level
-* Similar doubt detection
-* Personalized learning recommendations
-* Confidence score for answers
-
-## 📸 Multi-Input Doubt Submission
-
-* Text questions
-* Image upload (handwritten or printed)
-* Voice input (speech-to-text)
-
-## 📊 Student Dashboard
-
-* Recent doubts
-* Performance analytics
-* Weak topic detection
-* Progress tracking charts
-* Saved/bookmarked solutions
-* Searchable doubt history
-
-## 🧪 Practice & Learning Intelligence
-
-* AI-generated quizzes
-* Practice questions
-* Improvement tracking
-* Study planner generation
-
-## 💎 Subscription System
-
-### Free Plan
-
-* Limited daily doubts
-* Basic explanations
-
-### Premium Plan
-
-* Unlimited doubts
-* Step-by-step solutions
-* Advanced AI explanations
-* Voice explanations
-* Personalized analytics
-* Priority responses
-
-## 👨‍💼 Admin Panel
-
-* User management
-* Subscription monitoring
-* Subject management
-* AI response analytics
-* Revenue tracking
-* System configuration
-
-## 🔔 Notifications
-
-* Solution alerts
-* Subscription reminders
-* Learning recommendations
-
-## 🎮 Gamification
-
-* XP points
-* Badges
-* Leaderboard
-* Learning streak tracking
-
----
-
-# 🏗️ System Architecture
-
-Frontend:
-
-* Next.js / React
-* Tailwind CSS
-* Framer Motion
-
-Backend:
-
-* Node.js / Express (REST API)
-
-Database:
-
-* MongoDB / PostgreSQL
-
-AI Integration:
-
-* OpenAI API (ChatGPT)
-
-Payments:
-
-* Stripe / Razorpay
-
-Cloud Storage:
-
-* AWS S3 or equivalent
-
----
-
-# 📂 Project Structure
+## Files
 
 ```
-AI-Doubt-Solver/
-│── frontend/
-│   ├── components/
-│   ├── pages/
-│   ├── services/
-│   └── styles/
-│
-│── backend/
-│   ├── routes/
-│   ├── controllers/
-│   ├── models/
-│   ├── middleware/
-│   └── services/
-│
-│── database/
-│── public/
-│── .env
-│── README.md
+app.py   - Streamlit pages
+ai.py    - prompts and calls to the Claude API
+db.py    - SQLite table and queries
 ```
 
----
+## How to run
 
-# ⚙️ Installation & Setup
-
-## 1️⃣ Clone Repository
-
-```bash
-git clone https://github.com/your-username/ai-doubt-solver.git
-cd ai-doubt-solver
-```
-
-## 2️⃣ Install Dependencies
-
-Frontend:
-
-```bash
-cd frontend
-npm install
-```
-
-Backend:
-
-```bash
-cd backend
-npm install
-```
-
-## 3️⃣ Environment Variables
-
-Create `.env` file in backend:
+1. Install the packages:
 
 ```
-OPENAI_API_KEY=your_api_key_here
-DATABASE_URL=your_database_url
-JWT_SECRET=your_secret_key
+pip install -r requirements.txt
 ```
 
-## 4️⃣ Run Application
+2. Get an API key from https://console.anthropic.com, copy `.env.example` to `.env`
+   and put your key in it.
 
-Backend:
-
-```bash
-npm run server
-```
-
-Frontend:
-
-```bash
-npm run dev
-```
-
-Application will run on:
+3. Run the app:
 
 ```
-http://localhost:3000
+streamlit run app.py
 ```
 
----
+## How it works
 
-# 🔑 AI Integration
+- When a doubt is submitted, `ai.py` builds a prompt with the subject, level and question
+  and sends it to Claude. If there is a photo, it is sent as a base64 image with the prompt.
+- The answer is shown on the page and saved in `doubts.db`.
+- For the quiz, Claude is asked to reply only in JSON, which is then read with `json.loads`
+  and shown as radio buttons.
 
-The platform uses OpenAI's language models to:
+## What I learned
 
-* Interpret academic questions
-* Generate step-by-step explanations
-* Provide concept clarity
-* Offer personalized guidance
-
----
-
-# 🔒 Security Features
-
-* Encrypted password storage (bcrypt)
-* JWT authentication
-* Role-based authorization
-* Secure file upload handling
-* Protected API routes
-* Environment variable protection
-
----
-
-# 📈 Performance Tracking
-
-The system tracks:
-
-* AI response time
-* User accuracy feedback
-* Learning progress
-* Platform usage analytics
-
----
-
-# 🚀 Deployment
-
-Frontend:
-
-* Vercel / Netlify
-
-Backend:
-
-* Render / Railway / AWS
-
-Database:
-
-* MongoDB Atlas / Cloud PostgreSQL
-
----
-
-# 🎥 Demo
-
-The demo showcases:
-
-* User authentication
-* Asking doubts via text/image/voice
-* AI-generated step-by-step solutions
-* Dashboard analytics
-* Premium subscription flow
-* Admin panel features
-
----
-
-# 🎯 Future Enhancements
-
-* Live tutor integration
-* Voice conversation AI assistant
-* Mobile app version
-* Advanced exam simulation engine
-* Offline AI support
-
----
-
-# 👨‍💻 Author
-
-**Your Name**
-AI Developer | Full Stack Enthusiast
-
----
-
-# 📜 License
-
-This project is developed for educational and evaluation purposes.
-
----
-
-# ⭐ Acknowledgement
-
-Built using modern AI technologies to enhance student learning experiences and demonstrate intelligent system design.
+- Calling an AI API from Python and writing prompts
+- Sending images to the API
+- Getting JSON output from the AI and handling it
+- Saving data in SQLite and building a UI with Streamlit

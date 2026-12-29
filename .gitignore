@@ -1,0 +1,4 @@
+.env
+doubts.db
+__pycache__/
+venv/
